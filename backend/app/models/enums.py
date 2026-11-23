@@ -34,3 +34,46 @@ class ApplicationStatus(str, Enum):
 def values(enum_cls) -> str:
     """Turns an Enum into a quoted list for SQL CHECK constraints: 'a','b','c'"""
     return ",".join(f"'{member.value}'" for member in enum_cls)
+
+
+
+
+
+class RequirementCategory(str, Enum):
+    CLASSROOMS = "classrooms"
+    LABORATORIES = "laboratories"
+    LIBRARY = "library"
+    FACULTY = "faculty"
+    EQUIPMENT = "equipment"
+    OTHER_INFRASTRUCTURE = "other_infrastructure"
+    DOCUMENTATION = "documentation"
+    ELIGIBILITY = "eligibility"
+
+
+class ChecklistStatus(str, Enum):
+    PENDING = "pending"
+    IN_PROGRESS = "in_progress"
+    DONE = "done"
+
+
+_INFRASTRUCTURE = {
+    RequirementCategory.CLASSROOMS,
+    RequirementCategory.LABORATORIES,
+    RequirementCategory.LIBRARY,
+    RequirementCategory.FACULTY,
+    RequirementCategory.EQUIPMENT,
+    RequirementCategory.OTHER_INFRASTRUCTURE,
+}
+
+
+def checklist_type(category: str) -> str | None:
+    """Which checklist a requirement belongs to: 'infrastructure', 'document' or None.
+
+    Eligibility requirements are shown as requirements but are not tickable checklist items.
+    """
+    cat = RequirementCategory(category)
+    if cat in _INFRASTRUCTURE:
+        return "infrastructure"
+    if cat == RequirementCategory.DOCUMENTATION:
+        return "document"
+    return None
