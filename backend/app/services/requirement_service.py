@@ -31,19 +31,25 @@ def list_requirements(db: Session, handbook_source_id: int | None = None, catego
 
 # ---------------- the requirements engine ----------------
 
-def requirement_applies(requirement: Requirement, application: Application) -> bool:
-    """Decides if ONE requirement applies to ONE application.
+def conditions_match(conditions: dict | None, application: Application) -> bool:
+    """Checks applicability conditions against an application.
 
     For each condition list: empty means "applies to all"; otherwise the application's
     value must be in the list. All three conditions must pass.
+    Used by BOTH requirements and fee rules.
     """
-    conditions = requirement.applicability or {}
+    conditions = conditions or {}
     checks = [
         (conditions.get("institution_types"), application.institution.institution_type),
         (conditions.get("course_levels"), application.course_level),
         (conditions.get("categories"), application.category),
     ]
     return all(not allowed or actual in allowed for allowed, actual in checks)
+
+
+def requirement_applies(requirement: Requirement, application: Application) -> bool:
+    """Decides if ONE requirement applies to ONE application."""
+    return conditions_match(requirement.applicability, application)
 
 
 def get_applicable_requirements(db: Session, application_id: int) -> list[Requirement]:

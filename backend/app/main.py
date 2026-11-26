@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 import app.models  # noqa: F401  (registers all tables)
 from app.config import settings
 from app.database import Base, engine
-from app.routes import applications, guidance, handbooks, health, requirements
+from app.routes import applications, fees, guidance, handbooks, health, requirements
 from app.services.exceptions import ConflictError, NotFoundError
 
 
@@ -22,7 +22,7 @@ app = FastAPI(
     title=settings.app_name,
     description="AI-based system for simplifying the AICTE approval process. "
     "Academic assistance prototype, not an official AICTE system.",
-    version="0.3.0",
+    version="0.4.0",
     lifespan=lifespan,
 )
 
@@ -49,3 +49,4 @@ app.include_router(handbooks.router, prefix="/api")
 app.include_router(applications.router, prefix="/api")
 app.include_router(requirements.router, prefix="/api")
 app.include_router(guidance.router, prefix="/api")
+app.include_router(fees.router, prefix="/api")

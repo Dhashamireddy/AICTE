@@ -32,3 +32,17 @@ def make_requirement(client, handbook_id, **overrides):
     response = client.post("/api/requirements", json=payload)
     assert response.status_code == 201, response.text
     return response.json()
+
+
+
+def make_fee_rule(client, handbook_id, **overrides):
+    payload = {
+        "handbook_source_id": handbook_id,
+        "name": "TEST ONLY fixed fee",
+        "calculation_type": "fixed",
+        "amount_inr": 1000,
+    }
+    payload.update(overrides)
+    response = client.post("/api/fee-rules", json=payload)
+    assert response.status_code == 201, response.text
+    return response.json()

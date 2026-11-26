@@ -77,3 +77,9 @@ def checklist_type(category: str) -> str | None:
     if cat == RequirementCategory.DOCUMENTATION:
         return "document"
     return None
+
+
+
+class FeeCalculationType(str, Enum):
+    FIXED = "fixed"                      # one flat amount
+    PER_INTAKE_SEAT = "per_intake_seat"  # amount x proposed intake
