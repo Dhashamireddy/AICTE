@@ -135,3 +135,45 @@ a { color: var(--blue-600); }
   html { scroll-behavior: auto; }
   .spin { animation: none; }
 }
+
+
+/* ---------- Forms ---------- */
+.form-page { padding-top: 3rem; padding-bottom: 4rem; max-width: 760px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; }
+.card-title { font-size: 1.2rem; }
+.form-section { margin: 0 0 1.25rem; min-width: 0; }
+.form-section legend { font-weight: 700; color: var(--navy-900); font-size: 1.1rem; padding: 0 .5rem; }
+.section-help { color: var(--muted); font-size: .9rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+
+.field { margin-bottom: 1rem; }
+.field label, .field-label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .3rem; }
+.required { color: var(--error); }
+.field-hint { font-size: .82rem; color: var(--muted); margin: 0 0 .35rem; }
+.field input[type="text"], .field input[type="number"], .field select, .field textarea {
+  width: 100%; padding: .6rem .75rem; font: inherit; color: var(--text); background: #fff;
+  border: 1px solid #cbd5e1; border-radius: 8px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid #93c5fd; outline-offset: 1px; border-color: var(--blue-600); }
+.field select:disabled { background: #f1f5f9; color: var(--muted); }
+.field-invalid input, .field-invalid select, .field-invalid textarea { border-color: var(--error); background: #fffafa; }
+.field-error { color: var(--error); font-size: .85rem; margin: .3rem 0 0; }
+
+.radio-row { display: flex; gap: 1.5rem; }
+.radio { display: inline-flex; align-items: center; gap: .4rem; font-weight: 500 !important; margin: 0 !important; }
+
+.form-actions { display: flex; justify-content: flex-end; }
+.btn:disabled { opacity: .7; cursor: not-allowed; }
+
+.alert { display: flex; gap: .6rem; align-items: flex-start; padding: .85rem 1rem; border-radius: 10px; margin-bottom: 1.25rem; }
+.alert-error { background: var(--error-bg); color: var(--error); border: 1px solid #fecaca; }
+
+/* ---------- Application summary ---------- */
+.summary-list { margin: 0; }
+.summary-row { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--border); }
+.summary-row:last-child { border-bottom: 0; }
+.summary-row dt { color: var(--muted); }
+.summary-row dd { margin: 0; font-weight: 600; text-align: right; }
+
+@media (max-width: 640px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
