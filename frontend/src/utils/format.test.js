@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { describeApplicability, formatDateTime, formatInr, formatSource } from "./format.js";
+
+describe("formatInr", () => {
+  it("formats rupees with Indian digit grouping", () => {
+    expect(formatInr(2100.5)).toBe("₹2,100.50");
+    expect(formatInr(1234567)).toBe("₹12,34,567.00");
+    expect(formatInr(0)).toBe("₹0.00");
+  });
+});
+
+describe("formatSource", () => {
+  it("combines section and page", () => {
+    expect(formatSource({ section_ref: "Section 1.1", page_number: 12 })).toBe("Section 1.1, page 12");
+  });
+  it("handles partial and missing references", () => {
+    expect(formatSource({ section_ref: "Section 1.1", page_number: null })).toBe("Section 1.1");
+    expect(formatSource({ section_ref: null, page_number: 7 })).toBe("Page 7");
+    expect(formatSource({ section_ref: null, page_number: null })).toBeNull();
+  });
+});
+
+describe("describeApplicability", () => {
+  it("says all applications when there are no conditions", () => {
+    expect(describeApplicability({})).toEqual(["All applications"]);
+    expect(describeApplicability(null)).toEqual(["All applications"]);
+    expect(describeApplicability({ course_levels: [] })).toEqual(["All applications"]);
+  });
+  it("lists each condition with readable labels", () => {
+    const result = describeApplicability({
+      institution_types: ["government", "government_aided"],
+      course_levels: ["diploma"],
+    });
+    expect(result).toEqual(["Institution type: Government, Government-aided", "Course level: Diploma"]);
+  });
+});
+
+describe("formatDateTime", () => {
+  it("treats a time without timezone as UTC", () => {
+    expect(formatDateTime("2026-01-15T00:00:00")).toBe(formatDateTime("2026-01-15T00:00:00Z"));
+  });
+  it("respects an explicit offset", () => {
+    expect(formatDateTime("2026-01-15T05:30:00+05:30")).toBe(formatDateTime("2026-01-15T00:00:00Z"));
+  });
+});

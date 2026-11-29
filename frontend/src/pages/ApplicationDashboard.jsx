@@ -1,26 +1,36 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { AlertCircle, Loader2 } from "lucide-react";
-import {
-  APPLICATION_CATEGORIES, COURSE_LEVELS, INSTITUTION_TYPES, labelFor,
-} from "../constants/options.js";
-import { getApplication } from "../services/api.js";
+import ChecklistPanel from "../components/dashboard/ChecklistPanel.jsx";
+import FeesPanel from "../components/dashboard/FeesPanel.jsx";
+import HandbookPicker from "../components/dashboard/HandbookPicker.jsx";
+import OverviewPanel from "../components/dashboard/OverviewPanel.jsx";
+import RequirementsPanel from "../components/dashboard/RequirementsPanel.jsx";
+import { APPLICATION_STATUSES, labelFor } from "../constants/options.js";
+import { useAsync } from "../hooks/useAsync.js";
+import { getApplication, getChecklist } from "../services/api.js";
 
-// First version of the dashboard. Requirements, checklists and fees are added in Phase 3c.
+const SECTIONS = [
+  { id: "overview", label: "Overview" },
+  { id: "requirements", label: "Requirements" },
+  { id: "checklist", label: "Checklists" },
+  { id: "fees", label: "Fees" },
+];
+
 export default function ApplicationDashboard() {
   const { id } = useParams();
-  const [state, setState] = useState({ status: "loading" });
+  const [section, setSection] = useState("overview");
+  const application = useAsync(() => getApplication(id), [id]);
+  const app = application.data;
+  const hasHandbook = Boolean(app?.handbook_source_id);
 
-  useEffect(() => {
-    let cancelled = false;
-    setState({ status: "loading" });
-    getApplication(id)
-      .then((data) => { if (!cancelled) setState({ status: "ok", data }); })
-      .catch((error) => { if (!cancelled) setState({ status: "error", message: error.message }); });
-    return () => { cancelled = true; };
-  }, [id]);
+  // The checklist is loaded here because both Overview and Checklists show its progress.
+  const checklist = useAsync(
+    () => (hasHandbook ? getChecklist(id) : Promise.resolve(null)),
+    [id, hasHandbook]
+  );
 
-  if (state.status === "loading") {
+  if (!app && application.status === "loading") {
     return (
       <div className="container page-simple">
         <p><Loader2 size={18} className="spin" aria-hidden="true" /> Loading application...</p>
@@ -28,50 +38,46 @@ export default function ApplicationDashboard() {
     );
   }
 
-  if (state.status === "error") {
+  if (!app) {
     return (
       <div className="container page-simple">
         <div className="alert alert-error" role="alert">
-          <AlertCircle size={20} aria-hidden="true" /> <span>{state.message}</span>
+          <AlertCircle size={20} aria-hidden="true" /> <span>{application.error.message}</span>
         </div>
         <Link to="/apply" className="btn btn-primary">Start a new application</Link>
       </div>
     );
   }
 
-  const app = state.data;
-  const rows = [
-    ["Institution", app.institution.name],
-    ["Type", labelFor(INSTITUTION_TYPES, app.institution.institution_type)],
-    ["Location", `${app.institution.city}, ${app.institution.state}`],
-    ["Existing AICTE approval", app.institution.has_existing_aicte_approval ? "Yes" : "No"],
-    ["Proposed course", app.proposed_course],
-    ["Course level", labelFor(COURSE_LEVELS, app.course_level)],
-    ["Category", labelFor(APPLICATION_CATEGORIES, app.category)],
-    ["Proposed intake", app.proposed_intake],
-    ["Handbook edition", app.handbook_source_id ? `Edition #${app.handbook_source_id}` : "Not selected yet"],
-  ];
-
   return (
-    <div className="container page-simple">
-      <p className="eyebrow">Application #{app.id}</p>
+    <div className="container dashboard">
+      <p className="eyebrow">
+        Application #{app.id} &middot; {labelFor(APPLICATION_STATUSES, app.status)}
+      </p>
       <h1>{app.proposed_course}</h1>
       <p className="lead">{app.institution.name}</p>
 
-      <div className="card">
-        <h2 className="card-title">Application details</h2>
-        <dl className="summary-list">
-          {rows.map(([term, value]) => (
-            <div key={term} className="summary-row">
-              <dt>{term}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
+      {!hasHandbook && <HandbookPicker applicationId={app.id} onSelected={application.reload} />}
+
+      <nav className="dash-nav" aria-label="Application sections">
+        {SECTIONS.map((s) => (
+          <button key={s.id} type="button" className="dash-tab"
+            aria-current={section === s.id ? "page" : undefined}
+            onClick={() => setSection(s.id)}>
+            {s.label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="dash-panel">
+        {section === "overview" && <OverviewPanel application={app} checklist={checklist.data} onNavigate={setSection} />}
+        {section === "requirements" && <RequirementsPanel applicationId={app.id} hasHandbook={hasHandbook} />}
+        {section === "checklist" && <ChecklistPanel applicationId={app.id} hasHandbook={hasHandbook} checklist={checklist} />}
+        {section === "fees" && <FeesPanel applicationId={app.id} hasHandbook={hasHandbook} />}
       </div>
 
-      <p className="section-help">
-        Requirements, checklists and fee estimates will appear here in the next step.
+      <p className="disclaimer-note">
+        Academic assistance prototype. This guidance is not an official AICTE decision.
       </p>
     </div>
   );

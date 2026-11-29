@@ -50,3 +50,28 @@ export const getHandbooks = () => request("/handbooks");
 export const getApplication = (id) => request(`/applications/${id}`);
 export const createApplication = (payload) =>
   request("/applications", { method: "POST", body: JSON.stringify(payload) });
+
+
+export const setApplicationHandbook = (id, handbookId) =>
+  request(`/applications/${id}/handbook`, {
+    method: "PUT",
+    body: JSON.stringify({ handbook_source_id: handbookId }),
+  });
+export const getApplicableRequirements = (id) => request(`/applications/${id}/requirements`);
+export const getChecklist = (id) => request(`/applications/${id}/checklist`);
+export const generateChecklist = (id) =>
+  request(`/applications/${id}/checklist/generate`, { method: "POST" });
+export const updateChecklistItem = (itemId, changes) =>
+  request(`/checklist/${itemId}`, { method: "PATCH", body: JSON.stringify(changes) });
+export const calculateFeeEstimate = (id) =>
+  request(`/applications/${id}/fees/estimate`, { method: "POST" });
+
+/** Returns the latest saved estimate, or null if none has been calculated yet. */
+export async function getLatestFeeEstimate(id) {
+  try {
+    return await request(`/applications/${id}/fees/estimate`);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  }
+}

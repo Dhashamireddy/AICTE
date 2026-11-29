@@ -9,7 +9,7 @@ from app.config import settings
 from app.database import Base, engine
 from app.routes import applications, fees, guidance, handbooks, health, requirements
 from app.services.exceptions import ConflictError, NotFoundError
-
+from app.routes import applications, chunks, fees, guidance, handbook_selection, handbooks, health, requirements
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
@@ -22,7 +22,7 @@ app = FastAPI(
     title=settings.app_name,
     description="AI-based system for simplifying the AICTE approval process. "
     "Academic assistance prototype, not an official AICTE system.",
-    version="0.4.0",
+    version="0.6.0",
     lifespan=lifespan,
 )
 
@@ -50,3 +50,5 @@ app.include_router(applications.router, prefix="/api")
 app.include_router(requirements.router, prefix="/api")
 app.include_router(guidance.router, prefix="/api")
 app.include_router(fees.router, prefix="/api")
+app.include_router(handbook_selection.router, prefix="/api")
+app.include_router(chunks.router, prefix="/api")
