@@ -1,0 +1,155 @@
+{
+  "handbook_edition": "Approval Process Handbook 2024-25 to 2026-27",
+  "note": "Fee amounts are in Rs. lakh exactly as printed in the handbook. Everything loads UNVERIFIED.",
+  "fee_rules": [
+    {
+      "name": "TER charges: new technical institution, Government / special region / women-only / PwBD (Table 1.1 row i)",
+      "description": "Charged per year for setting up a new technical institution. The handbook notes that TER charges increase by 10% annually. The separate rule for applicants rejected in the previous academic year (AY 2023-24) is not included.",
+      "calculation_type": "fixed",
+      "amount_lakh": "1.00",
+      "applicability": {
+        "existing_approval": false,
+        "any_of_attributes": [
+          "government",
+          "special_region",
+          "women_only",
+          "pwbd_only"
+        ]
+      },
+      "section_ref": "Clause 1.4.2 (a), Table 1.1",
+      "page_number": 3,
+      "evidence": [
+        "Table 1.1",
+        "Technical Education Regulatory (TER) Charges (Per Year)",
+        "Institution setup exclusively for women",
+        "1.00"
+      ],
+      "where_to_look": "Printed page 3, Table 1.1, row (i). The amount should be 1.00 (Rs. lakh).",
+      "interpretation_note": "Row (i) lists Government, institutions set up in J&K / Leh & Ladakh / North Eastern states, PwBD, and institutions set up exclusively for women. I treat each of these as qualifying on its own (the form has a checkbox for each). Please confirm that is how you read the row."
+    },
+    {
+      "name": "TER charges: new technical institution, all other institutions (Table 1.1 row ii)",
+      "description": "Charged per year for setting up a new technical institution. The handbook notes that TER charges increase by 10% annually. The separate rule for applicants rejected in the previous academic year (AY 2023-24) is not included.",
+      "calculation_type": "fixed",
+      "amount_lakh": "10.00",
+      "applicability": {
+        "existing_approval": false,
+        "none_of_attributes": [
+          "government",
+          "special_region",
+          "women_only",
+          "pwbd_only"
+        ]
+      },
+      "section_ref": "Clause 1.4.2 (a), Table 1.1",
+      "page_number": 3,
+      "evidence": [
+        "Table 1.1",
+        "All other Institutions (including Minority & Government-Aided Institution)",
+        "10.00"
+      ],
+      "where_to_look": "Printed page 3, Table 1.1, row (ii). The amount should be 10.00 (Rs. lakh).",
+      "interpretation_note": "Central / State Universities are not named in Table 1.1 (unlike Table 2.1), so here they fall under 'all other institutions'. Please check this reading."
+    },
+    {
+      "name": "TER charges: start a new programme or level in an existing institution, Government / Central / State University (Table 2.1)",
+      "description": "Charged irrespective of the number of divisions or courses. The handbook states that NO TER charges are levied for postgraduate degree courses (other than MCA and Management) and for institutions applying under the hibernation clause. This estimate does not apply that exemption automatically, so check whether it applies to you. TER charges increase by 10% annually. Refund rules differ by stage: see Clause 2.3.2 (e) and note iii.",
+      "calculation_type": "fixed",
+      "amount_lakh": "0.25",
+      "applicability": {
+        "existing_approval": true,
+        "categories": [
+          "new_course"
+        ],
+        "any_of_attributes": [
+          "government",
+          "central_or_state_university"
+        ]
+      },
+      "section_ref": "Clause 2.3.2 (a), Table 2.1",
+      "page_number": 13,
+      "evidence": [
+        "Table 2.1",
+        "To start each New Programme",
+        "0.25"
+      ],
+      "where_to_look": "Printed page 13 is SIDEWAYS: turn the image. Table 2.1, bottom block headed 'TER Charges (Rs. in Lakh#)'. First column ('Change of site/Location ... To start each New Programme/Level in the existing Institutions ...'), row 'Government / Central University/State University'. Should be 0.25.",
+      "interpretation_note": "I mapped the form category 'New course' to this column. Please confirm it is the right column for adding a new course."
+    },
+    {
+      "name": "TER charges: start a new programme or level in an existing institution, all other institutions (Table 2.1)",
+      "description": "Charged irrespective of the number of divisions or courses. The handbook states that NO TER charges are levied for postgraduate degree courses (other than MCA and Management) and for institutions applying under the hibernation clause. This estimate does not apply that exemption automatically, so check whether it applies to you. TER charges increase by 10% annually. Refund rules differ by stage: see Clause 2.3.2 (e) and note iii.",
+      "calculation_type": "fixed",
+      "amount_lakh": "3.50",
+      "applicability": {
+        "existing_approval": true,
+        "categories": [
+          "new_course"
+        ],
+        "none_of_attributes": [
+          "government",
+          "central_or_state_university"
+        ]
+      },
+      "section_ref": "Clause 2.3.2 (a), Table 2.1",
+      "page_number": 13,
+      "evidence": [
+        "Table 2.1",
+        "To start each New Programme",
+        "3.50"
+      ],
+      "where_to_look": "Printed page 13 is SIDEWAYS: turn the image. Table 2.1, bottom block headed 'TER Charges (Rs. in Lakh#)'. First column, row 'All other Institutions (including Govt. Aided & Minority Institutions)'. Should be 3.50.",
+      "interpretation_note": "Same column mapping as the Government row above."
+    },
+    {
+      "name": "TER charges: increase in intake or additional courses in an existing institution, Government / Central / State University (Table 2.1)",
+      "description": "Charged irrespective of the number of divisions or courses. The handbook states that NO TER charges are levied for postgraduate degree courses (other than MCA and Management) and for institutions applying under the hibernation clause. This estimate does not apply that exemption automatically, so check whether it applies to you. TER charges increase by 10% annually. Refund rules differ by stage: see Clause 2.3.2 (e) and note iii.",
+      "calculation_type": "fixed",
+      "amount_lakh": "0.15",
+      "applicability": {
+        "existing_approval": true,
+        "categories": [
+          "increase_intake"
+        ],
+        "any_of_attributes": [
+          "government",
+          "central_or_state_university"
+        ]
+      },
+      "section_ref": "Clause 2.3.2 (a), Table 2.1",
+      "page_number": 13,
+      "evidence": [
+        "Table 2.1",
+        "Maximum Intake",
+        "0.15"
+      ],
+      "where_to_look": "Printed page 13 is SIDEWAYS: turn the image. Table 2.1, bottom block headed 'TER Charges (Rs. in Lakh#)'. Second column ('Conversion of Degree Level into Diploma Level ... Increase in Intake additional Course(s) including \"Maximum Intake Allowed\" ...'), row 'Government / Central University/State University'. Should be 0.15.",
+      "interpretation_note": "I mapped the form category 'Increase in intake' to this column. Please confirm."
+    },
+    {
+      "name": "TER charges: increase in intake or additional courses in an existing institution, all other institutions (Table 2.1)",
+      "description": "Charged irrespective of the number of divisions or courses. The handbook states that NO TER charges are levied for postgraduate degree courses (other than MCA and Management) and for institutions applying under the hibernation clause. This estimate does not apply that exemption automatically, so check whether it applies to you. TER charges increase by 10% annually. Refund rules differ by stage: see Clause 2.3.2 (e) and note iii.",
+      "calculation_type": "fixed",
+      "amount_lakh": "1.25",
+      "applicability": {
+        "existing_approval": true,
+        "categories": [
+          "increase_intake"
+        ],
+        "none_of_attributes": [
+          "government",
+          "central_or_state_university"
+        ]
+      },
+      "section_ref": "Clause 2.3.2 (a), Table 2.1",
+      "page_number": 13,
+      "evidence": [
+        "Table 2.1",
+        "Maximum Intake",
+        "1.25"
+      ],
+      "where_to_look": "Printed page 13 is SIDEWAYS: turn the image. Table 2.1, bottom block headed 'TER Charges (Rs. in Lakh#)'. Second column, row 'All other Institutions (including Govt. Aided & Minority Institutions)'. Should be 1.25.",
+      "interpretation_note": "Same column mapping as the Government row above."
+    }
+  ]
+}

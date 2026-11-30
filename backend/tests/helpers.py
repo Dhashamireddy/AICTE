@@ -51,3 +51,17 @@ def make_fee_rule(client, handbook_id, **overrides):
     response = client.post("/api/fee-rules", json=payload)
     assert response.status_code == 201, response.text
     return response.json()
+
+
+
+def run_with_db(client, function):
+    """Runs `function(db)` against the same in-memory database the test client uses."""
+    from app.database import get_db
+    from app.main import app
+
+    generator = app.dependency_overrides[get_db]()
+    db = next(generator)
+    try:
+        return function(db)
+    finally:
+        generator.close()

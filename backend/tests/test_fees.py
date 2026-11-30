@@ -153,3 +153,12 @@ def test_get_returns_latest_estimate(client):
     latest = client.get(f"/api/applications/{app['id']}/fees/estimate").json()
     assert latest["id"] == second["id"]
     assert latest["total_inr"] == 150.0
+
+
+
+def test_rule_notes_from_the_handbook_appear_in_the_assumptions(client):
+    hb = make_handbook(client)
+    make_fee_rule(client, hb["id"], name="TEST ONLY noted fee", description="TEST NOTE: check the exemption.")
+    app = make_application(client, hb["id"])
+    notes = " ".join(estimate(client, app["id"]).json()["assumptions"])
+    assert "TEST ONLY noted fee" in notes and "TEST NOTE: check the exemption." in notes

@@ -90,10 +90,14 @@ def calculate_estimate(db: Session, application_id: int) -> FeeEstimate:
             "and is NOT a real estimate."
         )
     if unverified_count:
+        for rule in rules:
+            if rule.description:
+                assumptions.append(f"Note on '{rule.name}': {rule.description}")
         assumptions.append(
             f"{unverified_count} fee line(s) use UNVERIFIED amounts. "
             "Check them against the official handbook before relying on them."
         )
+        
     assumptions.append(
         "Only fee rules stored in this system are included, so the list may be incomplete. "
         "This is an academic prototype estimate, not an official AICTE fee statement."
