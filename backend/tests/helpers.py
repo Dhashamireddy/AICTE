@@ -5,14 +5,19 @@ def make_handbook(client, name="TEST ONLY Edition A"):
     return client.post("/api/handbooks", json={"edition_name": name}).json()
 
 
-def make_application(client, handbook_id=None, course_level="undergraduate", institution_type="government"):
+def make_application(client, handbook_id=None, course_level="undergraduate", institution_type="government",
+                     category="new_course", **institution_extra):
+    """institution_extra can set has_existing_aicte_approval, in_special_region,
+    exclusively_for_women, exclusively_for_pwbd."""
     payload = {
         "institution": {
             "name": "Sample Institute",
             "institution_type": institution_type,
             "state": "Karnataka",
             "city": "Bengaluru",
+            **institution_extra,
         },
+        "category": category,
         "proposed_course": "Computer Science",
         "course_level": course_level,
         "proposed_intake": 60,

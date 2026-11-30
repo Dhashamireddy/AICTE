@@ -21,6 +21,10 @@ class Institution(Base):
     state: Mapped[str] = mapped_column(String(80))
     city: Mapped[str] = mapped_column(String(80))
     has_existing_aicte_approval: Mapped[bool] = mapped_column(Boolean, default=False)
+    has_existing_aicte_approval: Mapped[bool] = mapped_column(Boolean, default=False)
+    in_special_region: Mapped[bool] = mapped_column(Boolean, default=False)
+    exclusively_for_women: Mapped[bool] = mapped_column(Boolean, default=False)
+    exclusively_for_pwbd: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
 
     user = relationship("User", back_populates="institutions")

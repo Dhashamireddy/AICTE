@@ -5,7 +5,7 @@ export const INSTITUTION_TYPES = [
   { value: "government", label: "Government" },
   { value: "government_aided", label: "Government-aided" },
   { value: "private_self_financing", label: "Private (self-financing)" },
-  { value: "university_department", label: "University department" },
+  { value: "central_or_state_university", label: "Central / State University" },
   { value: "other", label: "Other" },
 ];
 
@@ -52,4 +52,14 @@ export const APPLICATION_STATUSES = [
 export const FEE_BASIS = [
   { value: "fixed", label: "Fixed amount" },
   { value: "per_intake_seat", label: "Per intake seat" },
+];
+
+
+// Facts about an institution that fee and requirement conditions can test.
+export const INSTITUTION_ATTRIBUTES = [
+  { value: "government", label: "Government" },
+  { value: "central_or_state_university", label: "Central / State University" },
+  { value: "special_region", label: "Set up in J&K, Leh & Ladakh or a North Eastern state" },
+  { value: "women_only", label: "Set up exclusively for women" },
+  { value: "pwbd_only", label: "Set up for persons with benchmark disabilities (PwBD)" },
 ];

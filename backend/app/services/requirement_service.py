@@ -2,6 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import Application, HandbookSource, Requirement
+from app.models.enums import InstitutionAttribute, InstitutionType
 from app.schemas.requirement import RequirementCreate
 from app.services.application_service import get_application
 from app.services.exceptions import ConflictError, NotFoundError
@@ -45,6 +46,51 @@ def conditions_match(conditions: dict | None, application: Application) -> bool:
         (conditions.get("categories"), application.category),
     ]
     return all(not allowed or actual in allowed for allowed, actual in checks)
+
+def institution_attributes(institution) -> set[str]:
+    """The attributes of an institution that conditions can test (see InstitutionAttribute)."""
+    attributes = set()
+    if institution.institution_type == InstitutionType.GOVERNMENT.value:
+        attributes.add(InstitutionAttribute.GOVERNMENT.value)
+    if institution.institution_type == InstitutionType.CENTRAL_OR_STATE_UNIVERSITY.value:
+        attributes.add(InstitutionAttribute.CENTRAL_OR_STATE_UNIVERSITY.value)
+    if institution.in_special_region:
+        attributes.add(InstitutionAttribute.SPECIAL_REGION.value)
+    if institution.exclusively_for_women:
+        attributes.add(InstitutionAttribute.WOMEN_ONLY.value)
+    if institution.exclusively_for_pwbd:
+        attributes.add(InstitutionAttribute.PWBD_ONLY.value)
+    return attributes
+
+
+def conditions_match(conditions: dict | None, application: Application) -> bool:
+    """Checks applicability conditions against an application. All conditions must pass.
+
+    Empty/missing conditions mean "no restriction". Used by BOTH requirements and fee rules.
+    """
+    conditions = conditions or {}
+    institution = application.institution
+
+    lists = [
+        (conditions.get("institution_types"), institution.institution_type),
+        (conditions.get("course_levels"), application.course_level),
+        (conditions.get("categories"), application.category),
+    ]
+    if not all(not allowed or actual in allowed for allowed, actual in lists):
+        return False
+
+    required = conditions.get("existing_approval")
+    if required is not None and institution.has_existing_aicte_approval != required:
+        return False
+
+    attributes = institution_attributes(institution)
+    any_of = conditions.get("any_of_attributes") or []
+    if any_of and not attributes.intersection(any_of):
+        return False
+    none_of = conditions.get("none_of_attributes") or []
+    if none_of and attributes.intersection(none_of):
+        return False
+    return True
 
 
 def requirement_applies(requirement: Requirement, application: Application) -> bool:

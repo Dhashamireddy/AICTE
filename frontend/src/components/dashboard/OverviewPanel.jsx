@@ -1,15 +1,18 @@
 import {
   APPLICATION_CATEGORIES, COURSE_LEVELS, INSTITUTION_TYPES, labelFor,
 } from "../../constants/options.js";
+import { INSTITUTION_FLAGS } from "../../utils/applicationForm.js";
 import ProgressBar from "../ProgressBar.jsx";
 
 export default function OverviewPanel({ application, checklist, onNavigate }) {
   const summary = checklist?.summary;
+  const characteristics = INSTITUTION_FLAGS.filter((flag) => application.institution[flag.name]).map((flag) => flag.label);
   const rows = [
     ["Institution", application.institution.name],
     ["Type", labelFor(INSTITUTION_TYPES, application.institution.institution_type)],
     ["Location", `${application.institution.city}, ${application.institution.state}`],
     ["Existing AICTE approval", application.institution.has_existing_aicte_approval ? "Yes" : "No"],
+    ["Special characteristics", characteristics.length > 0 ? characteristics.join("; ") : "None"],
     ["Proposed course", application.proposed_course],
     ["Course level", labelFor(COURSE_LEVELS, application.course_level)],
     ["Category", labelFor(APPLICATION_CATEGORIES, application.category)],

@@ -1,4 +1,6 @@
-import { APPLICATION_CATEGORIES, COURSE_LEVELS, INSTITUTION_TYPES, labelFor } from "../constants/options.js";
+import {
+  APPLICATION_CATEGORIES, COURSE_LEVELS, INSTITUTION_ATTRIBUTES, INSTITUTION_TYPES, labelFor,
+} from "../constants/options.js";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
 
@@ -29,6 +31,13 @@ export function describeApplicability(applicability) {
       parts.push(`${label}: ${values.map((v) => labelFor(options, v)).join(", ")}`);
     }
   }
+  if (applicability?.existing_approval === true) parts.push("Institutions with existing AICTE approval");
+  if (applicability?.existing_approval === false) parts.push("Institutions without existing AICTE approval");
+  const attributeList = (values) => values.map((v) => labelFor(INSTITUTION_ATTRIBUTES, v)).join("; ");
+  const anyOf = applicability?.any_of_attributes ?? [];
+  const noneOf = applicability?.none_of_attributes ?? [];
+  if (anyOf.length > 0) parts.push(`Institution is any of: ${attributeList(anyOf)}`);
+  if (noneOf.length > 0) parts.push(`Institution is none of: ${attributeList(noneOf)}`);
   return parts.length > 0 ? parts : ["All applications"];
 }
 

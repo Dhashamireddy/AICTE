@@ -10,13 +10,21 @@ export const INFRA_FIELDS = [
   { name: "library_books", label: "Library books", integer: true, max: 100000000 },
   { name: "built_up_area_sqm", label: "Built-up area (sq. m)", integer: false, max: 100000000 },
 ];
-
+// Yes/no characteristics that decide which fees apply (handbook Tables 1.1 and 2.1).
+export const INSTITUTION_FLAGS = [
+  { name: "in_special_region", label: "Set up in J&K, Leh & Ladakh or a North Eastern state" },
+  { name: "exclusively_for_women", label: "Set up exclusively for women" },
+  { name: "exclusively_for_pwbd", label: "Set up for persons with benchmark disabilities (PwBD)" },
+];
 export const INITIAL_FORM = {
   name: "",
   institution_type: "",
   state: "",
   city: "",
   has_existing_aicte_approval: "no",
+  in_special_region: "no",
+  exclusively_for_women: "no",
+  exclusively_for_pwbd: "no",
   proposed_course: "",
   course_level: "",
   category: "new_course",
@@ -109,6 +117,9 @@ export function buildPayload(form) {
       state: form.state.trim(),
       city: form.city.trim(),
       has_existing_aicte_approval: form.has_existing_aicte_approval === "yes",
+      in_special_region: form.in_special_region === "yes",
+      exclusively_for_women: form.exclusively_for_women === "yes",
+      exclusively_for_pwbd: form.exclusively_for_pwbd === "yes",
     },
     proposed_course: form.proposed_course.trim(),
     course_level: form.course_level,

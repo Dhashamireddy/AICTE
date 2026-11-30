@@ -5,7 +5,7 @@ import FormField from "../components/FormField.jsx";
 import { APPLICATION_CATEGORIES, COURSE_LEVELS, INSTITUTION_TYPES } from "../constants/options.js";
 import { ApiError, createApplication, getHandbooks } from "../services/api.js";
 import {
-  FIELD_ORDER, INFRA_FIELDS, INITIAL_FORM, buildPayload, validateApplicationForm,
+  FIELD_ORDER, INFRA_FIELDS, INITIAL_FORM, INSTITUTION_FLAGS, buildPayload, validateApplicationForm,
 } from "../utils/applicationForm.js";
 
 export default function Apply() {
@@ -34,7 +34,11 @@ export default function Apply() {
       });
     }
   }
-
+  // Checkboxes are stored as "yes"/"no" like the rest of the form.
+  function handleToggle(event) {
+    const { name, checked } = event.target;
+    setForm((previous) => ({ ...previous, [name]: checked ? "yes" : "no" }));
+  }
   // Props every input shares: its id, value, change handler and accessibility links.
   function inputProps(name) {
     const describedBy = [errors[name] && `${name}-error`, `${name}-hint`].filter(Boolean).join(" ");
@@ -154,6 +158,15 @@ export default function Apply() {
             hint="A whole number between 1 and 5000." error={errors.proposed_intake}>
             <input type="number" inputMode="numeric" min="1" max="5000" step="1" {...inputProps("proposed_intake")} />
           </FormField>
+                    <fieldset className="checkbox-group">
+            <legend>Does any of this describe your institution?</legend>
+            <p className="field-hint">The handbook charges different fees for these, so they change your fee estimate. Tick all that apply.</p>
+            {INSTITUTION_FLAGS.map((flag) => (
+              <label key={flag.name} className="checkbox">
+                <input type="checkbox" name={flag.name} checked={form[flag.name] === "yes"} onChange={handleToggle} /> {flag.label}
+              </label>
+            ))}
+          </fieldset>
         </fieldset>
 
         <fieldset className="card form-section">

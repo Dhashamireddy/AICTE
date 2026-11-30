@@ -22,7 +22,10 @@ class InstitutionCreate(BaseModel):
     state: str = Field(min_length=2, max_length=80)
     city: str = Field(min_length=2, max_length=80)
     has_existing_aicte_approval: bool = False
-
+    in_special_region: bool = False        # J&K, Leh & Ladakh or a North Eastern state
+    exclusively_for_women: bool = False
+    exclusively_for_pwbd: bool = False
+    
     @field_validator("name", "state", "city")
     @classmethod
     def strip_text(cls, v: str) -> str:

@@ -10,7 +10,7 @@ class InstitutionType(str, Enum):
     GOVERNMENT = "government"
     GOVERNMENT_AIDED = "government_aided"
     PRIVATE_SELF_FINANCING = "private_self_financing"
-    UNIVERSITY_DEPARTMENT = "university_department"
+    CENTRAL_OR_STATE_UNIVERSITY = "central_or_state_university"
     OTHER = "other"
 
 
@@ -83,3 +83,18 @@ def checklist_type(category: str) -> str | None:
 class FeeCalculationType(str, Enum):
     FIXED = "fixed"                      # one flat amount
     PER_INTAKE_SEAT = "per_intake_seat"  # amount x proposed intake
+
+
+
+class InstitutionAttribute(str, Enum):
+    """Facts about an institution that the handbook's fee tables and rules depend on.
+
+    Some come from the institution type, others from yes/no answers on the form.
+    Used in requirement/fee conditions: any_of_attributes / none_of_attributes.
+    """
+
+    GOVERNMENT = "government"
+    CENTRAL_OR_STATE_UNIVERSITY = "central_or_state_university"
+    SPECIAL_REGION = "special_region"   # set up in J&K, Leh & Ladakh or a North Eastern state
+    WOMEN_ONLY = "women_only"           # set up exclusively for women
+    PWBD_ONLY = "pwbd_only"             # set up for persons with benchmark disabilities

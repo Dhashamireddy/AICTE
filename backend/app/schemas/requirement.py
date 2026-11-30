@@ -2,15 +2,25 @@ from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
 
-from app.models.enums import ApplicationCategory, CourseLevel, InstitutionType, RequirementCategory
-
+from app.models.enums import (
+    ApplicationCategory, CourseLevel, InstitutionAttribute, InstitutionType, RequirementCategory,
+)
 
 class ApplicabilityConditions(BaseModel):
-    """Empty list = applies to all. Example: course_levels=["diploma"] = diploma only."""
+    """When something applies. Anything left empty means "no restriction".
+
+    institution_types / course_levels / categories: the application's value must be in the list.
+    existing_approval: True = only institutions WITH AICTE approval, False = only WITHOUT.
+    any_of_attributes: the institution must have AT LEAST ONE of these attributes.
+    none_of_attributes: the institution must have NONE of these attributes.
+    """
 
     institution_types: list[InstitutionType] = Field(default_factory=list)
     course_levels: list[CourseLevel] = Field(default_factory=list)
     categories: list[ApplicationCategory] = Field(default_factory=list)
+    existing_approval: bool | None = None
+    any_of_attributes: list[InstitutionAttribute] = Field(default_factory=list)
+    none_of_attributes: list[InstitutionAttribute] = Field(default_factory=list)
 
 
 class RequirementCreate(BaseModel):

@@ -43,3 +43,26 @@ describe("formatDateTime", () => {
     expect(formatDateTime("2026-01-15T05:30:00+05:30")).toBe(formatDateTime("2026-01-15T00:00:00Z"));
   });
 });
+
+
+describe("describeApplicability with approval status and attributes", () => {
+  it("describes existing approval", () => {
+    expect(describeApplicability({ existing_approval: true })).toEqual(["Institutions with existing AICTE approval"]);
+    expect(describeApplicability({ existing_approval: false })).toEqual(["Institutions without existing AICTE approval"]);
+  });
+
+  it("describes any-of and none-of attributes in plain words", () => {
+    const result = describeApplicability({
+      any_of_attributes: ["government", "women_only"],
+      none_of_attributes: ["special_region"],
+    });
+    expect(result).toEqual([
+      "Institution is any of: Government; Set up exclusively for women",
+      "Institution is none of: Set up in J&K, Leh & Ladakh or a North Eastern state",
+    ]);
+  });
+
+  it("treats existing_approval null as no restriction", () => {
+    expect(describeApplicability({ existing_approval: null })).toEqual(["All applications"]);
+  });
+});
