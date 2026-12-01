@@ -98,3 +98,17 @@ class InstitutionAttribute(str, Enum):
     SPECIAL_REGION = "special_region"   # set up in J&K, Leh & Ladakh or a North Eastern state
     WOMEN_ONLY = "women_only"           # set up exclusively for women
     PWBD_ONLY = "pwbd_only"             # set up for persons with benchmark disabilities
+
+
+
+class ProgrammeGroup(str, Enum):
+    """The groups the handbook's Annexures 3, 4 and 5 use for land, library and faculty norms."""
+
+    ENGINEERING_AND_TECHNOLOGY = "engineering_and_technology"
+    PLANNING = "planning"
+    APPLIED_ARTS_AND_CRAFTS = "applied_arts_and_crafts"
+    DESIGN = "design"
+    HOTEL_MANAGEMENT_AND_CATERING_TECHNOLOGY = "hotel_management_and_catering_technology"
+    COMPUTER_APPLICATIONS = "computer_applications"
+    MANAGEMENT = "management"
+    OTHER = "other"

@@ -8,6 +8,7 @@ const validForm = {
   state: "Karnataka",
   city: "Bengaluru",
   proposed_course: "Computer Science",
+  programme_group: "engineering_and_technology",
   course_level: "undergraduate",
   proposed_intake: "60",
 };
@@ -19,7 +20,7 @@ describe("validateApplicationForm", () => {
 
   it("requires every main field on an empty form", () => {
     const errors = validateApplicationForm(INITIAL_FORM);
-    for (const field of ["name", "institution_type", "state", "city", "proposed_course", "course_level", "proposed_intake"]) {
+    for (const field of ["name", "institution_type", "state", "city", "proposed_course", "programme_group", "course_level", "proposed_intake"]) {
       expect(errors[field]).toBeTruthy();
     }
   });
@@ -73,5 +74,32 @@ describe("buildPayload", () => {
     const payload = buildPayload({ ...validForm, classrooms: "10", notes: "Two labs shared", handbook_source_id: "3" });
     expect(payload.infrastructure_details).toEqual({ classrooms: 10, notes: "Two labs shared" });
     expect(payload.handbook_source_id).toBe(3);
+  });
+});
+
+describe("institution characteristics", () => {
+  it("defaults all three to false in the payload", () => {
+    const { institution } = buildPayload(validForm);
+    expect(institution.in_special_region).toBe(false);
+    expect(institution.exclusively_for_women).toBe(false);
+    expect(institution.exclusively_for_pwbd).toBe(false);
+  });
+
+  it("sends true for the ones that are ticked", () => {
+    const { institution } = buildPayload({ ...validForm, in_special_region: "yes", exclusively_for_women: "yes" });
+    expect(institution.in_special_region).toBe(true);
+    expect(institution.exclusively_for_women).toBe(true);
+    expect(institution.exclusively_for_pwbd).toBe(false);
+  });
+});
+
+describe("programme group", () => {
+  it("must be chosen", () => {
+    const errors = validateApplicationForm({ ...validForm, programme_group: "" });
+    expect(errors.programme_group).toBe("Select a programme group.");
+  });
+
+  it("is sent to the backend exactly as chosen", () => {
+    expect(buildPayload({ ...validForm, programme_group: "management" }).programme_group).toBe("management");
   });
 });

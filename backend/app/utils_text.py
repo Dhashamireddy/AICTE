@@ -22,6 +22,8 @@ def describe_conditions(conditions: ApplicabilityConditions) -> list[str]:
         parts.append("course level is " + " or ".join(l.value for l in conditions.course_levels))
     if conditions.categories:
         parts.append("application category is " + " or ".join(c.value for c in conditions.categories))
+    if conditions.programme_groups:
+        parts.append("programme group is " + " or ".join(g.value for g in conditions.programme_groups))
     if conditions.any_of_attributes:
         parts.append("institution is ANY of: " + "; ".join(ATTRIBUTE_TEXT[a.value] for a in conditions.any_of_attributes))
     if conditions.none_of_attributes:

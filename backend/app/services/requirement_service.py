@@ -32,20 +32,7 @@ def list_requirements(db: Session, handbook_source_id: int | None = None, catego
 
 # ---------------- the requirements engine ----------------
 
-def conditions_match(conditions: dict | None, application: Application) -> bool:
-    """Checks applicability conditions against an application.
 
-    For each condition list: empty means "applies to all"; otherwise the application's
-    value must be in the list. All three conditions must pass.
-    Used by BOTH requirements and fee rules.
-    """
-    conditions = conditions or {}
-    checks = [
-        (conditions.get("institution_types"), application.institution.institution_type),
-        (conditions.get("course_levels"), application.course_level),
-        (conditions.get("categories"), application.category),
-    ]
-    return all(not allowed or actual in allowed for allowed, actual in checks)
 
 def institution_attributes(institution) -> set[str]:
     """The attributes of an institution that conditions can test (see InstitutionAttribute)."""
@@ -63,10 +50,13 @@ def institution_attributes(institution) -> set[str]:
     return attributes
 
 
-def conditions_match(conditions: dict | None, application: Application) -> bool:
-    """Checks applicability conditions against an application. All conditions must pass.
 
-    Empty/missing conditions mean "no restriction". Used by BOTH requirements and fee rules.
+def conditions_match(conditions: dict | None, application: Application) -> bool:
+    """Checks all applicability conditions against an application.
+
+    Empty or missing conditions mean no restriction.
+    All specified conditions must pass.
+    Used by BOTH requirements and fee rules.
     """
     conditions = conditions or {}
     institution = application.institution
@@ -75,7 +65,9 @@ def conditions_match(conditions: dict | None, application: Application) -> bool:
         (conditions.get("institution_types"), institution.institution_type),
         (conditions.get("course_levels"), application.course_level),
         (conditions.get("categories"), application.category),
+        (conditions.get("programme_groups"), application.programme_group),
     ]
+
     if not all(not allowed or actual in allowed for allowed, actual in lists):
         return False
 
@@ -84,13 +76,17 @@ def conditions_match(conditions: dict | None, application: Application) -> bool:
         return False
 
     attributes = institution_attributes(institution)
+
     any_of = conditions.get("any_of_attributes") or []
     if any_of and not attributes.intersection(any_of):
         return False
+
     none_of = conditions.get("none_of_attributes") or []
     if none_of and attributes.intersection(none_of):
         return False
+
     return True
+
 
 
 def requirement_applies(requirement: Requirement, application: Application) -> bool:

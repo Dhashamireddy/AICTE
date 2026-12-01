@@ -1,5 +1,5 @@
 import {
-  APPLICATION_CATEGORIES, COURSE_LEVELS, INSTITUTION_ATTRIBUTES, INSTITUTION_TYPES, labelFor,
+  APPLICATION_CATEGORIES, COURSE_LEVELS, INSTITUTION_ATTRIBUTES, INSTITUTION_TYPES, PROGRAMME_GROUPS, labelFor,
 } from "../constants/options.js";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
@@ -23,6 +23,7 @@ export function describeApplicability(applicability) {
     ["institution_types", "Institution type", INSTITUTION_TYPES],
     ["course_levels", "Course level", COURSE_LEVELS],
     ["categories", "Application category", APPLICATION_CATEGORIES],
+    ["programme_groups", "Programme group", PROGRAMME_GROUPS],
   ];
   const parts = [];
   for (const [key, label, options] of rules) {

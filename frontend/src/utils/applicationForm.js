@@ -10,12 +10,14 @@ export const INFRA_FIELDS = [
   { name: "library_books", label: "Library books", integer: true, max: 100000000 },
   { name: "built_up_area_sqm", label: "Built-up area (sq. m)", integer: false, max: 100000000 },
 ];
+
 // Yes/no characteristics that decide which fees apply (handbook Tables 1.1 and 2.1).
 export const INSTITUTION_FLAGS = [
   { name: "in_special_region", label: "Set up in J&K, Leh & Ladakh or a North Eastern state" },
   { name: "exclusively_for_women", label: "Set up exclusively for women" },
   { name: "exclusively_for_pwbd", label: "Set up for persons with benchmark disabilities (PwBD)" },
 ];
+
 export const INITIAL_FORM = {
   name: "",
   institution_type: "",
@@ -26,6 +28,7 @@ export const INITIAL_FORM = {
   exclusively_for_women: "no",
   exclusively_for_pwbd: "no",
   proposed_course: "",
+  programme_group: "",
   course_level: "",
   category: "new_course",
   proposed_intake: "",
@@ -41,7 +44,7 @@ export const INITIAL_FORM = {
 // Order of fields on screen, used to focus the first one with an error.
 export const FIELD_ORDER = [
   "name", "institution_type", "state", "city",
-  "proposed_course", "course_level", "category", "proposed_intake",
+  "proposed_course", "programme_group", "course_level", "category", "proposed_intake",
   ...INFRA_FIELDS.map((f) => f.name), "notes", "handbook_source_id",
 ];
 
@@ -68,6 +71,7 @@ export function validateApplicationForm(form) {
   }
 
   if (!form.institution_type) errors.institution_type = "Select an institution type.";
+  if (!form.programme_group) errors.programme_group = "Select a programme group.";
   if (!form.course_level) errors.course_level = "Select a course level.";
   if (!form.category) errors.category = "Select an application category.";
 
@@ -123,6 +127,7 @@ export function buildPayload(form) {
     },
     proposed_course: form.proposed_course.trim(),
     course_level: form.course_level,
+    programme_group: form.programme_group,
     category: form.category,
     proposed_intake: Number(form.proposed_intake),
     infrastructure_details: Object.keys(infrastructure).length > 0 ? infrastructure : null,

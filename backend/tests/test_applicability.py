@@ -133,6 +133,7 @@ def test_new_university_type_is_accepted_and_old_placeholder_is_not(client):
     bad = client.post("/api/applications", json={
         "institution": {"name": "Sample Institute", "institution_type": "university_department",
                         "state": "Karnataka", "city": "Bengaluru"},
-        "proposed_course": "Computer Science", "course_level": "undergraduate", "proposed_intake": 60,
+        "proposed_course": "Computer Science", "course_level": "undergraduate",
+        "programme_group": "engineering_and_technology", "proposed_intake": 60,
     })
     assert bad.status_code == 422

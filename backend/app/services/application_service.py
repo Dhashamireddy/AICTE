@@ -25,6 +25,7 @@ def create_application(db: Session, payload: ApplicationCreate) -> Application:
             handbook_source_id=payload.handbook_source_id,
             proposed_course=payload.proposed_course,
             course_level=payload.course_level.value,
+            programme_group=payload.programme_group.value,
             category=payload.category.value,
             proposed_intake=payload.proposed_intake,
             infrastructure_details=(

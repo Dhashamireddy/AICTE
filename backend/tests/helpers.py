@@ -6,7 +6,7 @@ def make_handbook(client, name="TEST ONLY Edition A"):
 
 
 def make_application(client, handbook_id=None, course_level="undergraduate", institution_type="government",
-                     category="new_course", **institution_extra):
+                     category="new_course", programme_group="engineering_and_technology", **institution_extra):
     """institution_extra can set has_existing_aicte_approval, in_special_region,
     exclusively_for_women, exclusively_for_pwbd."""
     payload = {
@@ -20,6 +20,7 @@ def make_application(client, handbook_id=None, course_level="undergraduate", ins
         "category": category,
         "proposed_course": "Computer Science",
         "course_level": course_level,
+        "programme_group": programme_group,
         "proposed_intake": 60,
         "handbook_source_id": handbook_id,
     }

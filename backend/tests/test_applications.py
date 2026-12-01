@@ -9,6 +9,7 @@ def valid_payload(**overrides):
         },
         "proposed_course": "Computer Science and Engineering",
         "course_level": "undergraduate",
+        "programme_group": "engineering_and_technology",
         "category": "new_course",
         "proposed_intake": 60,
         "infrastructure_details": {"classrooms": 10, "laboratories": 4, "faculty_count": 20},

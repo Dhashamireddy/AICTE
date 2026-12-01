@@ -44,7 +44,6 @@ describe("formatDateTime", () => {
   });
 });
 
-
 describe("describeApplicability with approval status and attributes", () => {
   it("describes existing approval", () => {
     expect(describeApplicability({ existing_approval: true })).toEqual(["Institutions with existing AICTE approval"]);
@@ -64,5 +63,23 @@ describe("describeApplicability with approval status and attributes", () => {
 
   it("treats existing_approval null as no restriction", () => {
     expect(describeApplicability({ existing_approval: null })).toEqual(["All applications"]);
+  });
+});
+
+describe("describeApplicability with programme groups", () => {
+  it("names the programme groups in plain words", () => {
+    expect(describeApplicability({ programme_groups: ["engineering_and_technology"] })).toEqual([
+      "Programme group: Engineering and Technology",
+    ]);
+    expect(describeApplicability({ programme_groups: ["management", "computer_applications"] })).toEqual([
+      "Programme group: Management, Computer Applications",
+    ]);
+  });
+
+  it("combines with the other conditions", () => {
+    expect(describeApplicability({ programme_groups: ["design"], course_levels: ["diploma"] })).toEqual([
+      "Course level: Diploma",
+      "Programme group: Design",
+    ]);
   });
 });

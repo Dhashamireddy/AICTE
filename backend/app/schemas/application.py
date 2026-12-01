@@ -2,7 +2,9 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app.models.enums import ApplicationCategory, ApplicationStatus, CourseLevel, InstitutionType
+from app.models.enums import (
+    ApplicationCategory, ApplicationStatus, CourseLevel, InstitutionType, ProgrammeGroup,
+)
 
 
 class InfrastructureDetails(BaseModel):
@@ -24,8 +26,8 @@ class InstitutionCreate(BaseModel):
     has_existing_aicte_approval: bool = False
     in_special_region: bool = False        # J&K, Leh & Ladakh or a North Eastern state
     exclusively_for_women: bool = False
-    exclusively_for_pwbd: bool = False
-    
+    exclusively_for_pwbd: bool = False     # set up for persons with benchmark disabilities
+
     @field_validator("name", "state", "city")
     @classmethod
     def strip_text(cls, v: str) -> str:
@@ -41,6 +43,7 @@ class ApplicationCreate(BaseModel):
     institution: InstitutionCreate
     proposed_course: str = Field(min_length=2, max_length=200)
     course_level: CourseLevel
+    programme_group: ProgrammeGroup
     category: ApplicationCategory = ApplicationCategory.NEW_COURSE
     # Sanity limits for form input only. These are NOT AICTE rules.
     proposed_intake: int = Field(gt=0, le=5000)
@@ -70,10 +73,10 @@ class ApplicationRead(BaseModel):
     handbook_source_id: int | None
     proposed_course: str
     course_level: CourseLevel
+    programme_group: ProgrammeGroup | None   # empty for applications made before the question existed
     category: ApplicationCategory
     proposed_intake: int
     infrastructure_details: InfrastructureDetails | None
     status: ApplicationStatus
     created_at: datetime
     updated_at: datetime
-    
