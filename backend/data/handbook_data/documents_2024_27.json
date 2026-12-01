@@ -1,0 +1,470 @@
+{
+  "handbook_edition": "Approval Process Handbook 2024-25 to 2026-27",
+  "note": "Document requirements from Annexure-1 (new institutions) and Annexure-2 (existing institutions). Everything loads UNVERIFIED.",
+  "requirements": [
+    {
+      "title": "Building plan of the institution (two copies)",
+      "category": "documentation",
+      "explanation": "A building plan (Certificate-2) prepared by an architect registered with the Council of Architecture, or a licensed surveyor (Certificate-1), and approved by the competent authority designated by the State Government/UT (see Annexure-14). Upload or submit two copies.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (i)",
+      "page_number": 77,
+      "evidence": [
+        "Building Plan of the Institution",
+        "Council of Architecture",
+        "two copies of Building Plan"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (i).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Affidavit 2 on stamp paper",
+      "category": "documentation",
+      "explanation": "An Affidavit 2 on non-judicial or e-stamp paper of Rs. 100, sworn before a First Class Judicial Magistrate, a Notary or an Oath Commissioner.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (ii)",
+      "page_number": 77,
+      "evidence": [
+        "An Affidavit 2",
+        "e-stamp paper of Rs. 100",
+        "First Class Judicial Magistrate"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (ii).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Resolution of the applicant organisation (Format 3)",
+      "category": "documentation",
+      "explanation": "A resolution of the applicant organisation, in the prescribed Format 3.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (iii)",
+      "page_number": 77,
+      "evidence": [
+        "Resolution of the Applicant Organization in Format 3"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (iii).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Occupancy / completion certificate, building licence or Form D",
+      "category": "documentation",
+      "explanation": "A Certificate of Occupancy, Completion Certificate, Building License or Form D (as applicable) from the competent authority, in the format prescribed by the issuing authority. Where the building is not complete, an affidavit on Rs. 100 stamp paper (sworn as above) that the certificate will be produced on completion of the building.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (iv)",
+      "page_number": 77,
+      "evidence": [
+        "Completion Certificate",
+        "Building License",
+        "Form D",
+        "produced on completion of the Building"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (iv).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Fire safety certificate",
+      "category": "documentation",
+      "explanation": "A valid Fire Safety Certificate issued by the competent authority.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (v)",
+      "page_number": 77,
+      "evidence": [
+        "valid Fire Safety Certificate issued by the Competent Authority"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (v).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Bank manager's certificate on financial status (Certificate 3)",
+      "category": "documentation",
+      "explanation": "Certificate 3, issued by the Bank Manager, regarding the financial status of the applicant.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (vi)",
+      "page_number": 77,
+      "evidence": [
+        "Certificate 3 issued by the Bank Manager",
+        "financial status of the Applicant"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (vi).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Hard copy of the complete application",
+      "category": "documentation",
+      "explanation": "A hard copy of the complete application exactly as uploaded to the AICTE Web-Portal.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (vii)",
+      "page_number": 77,
+      "evidence": [
+        "hard copy of the complete application as uploaded to AICTE Web-Portal"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (vii).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Registration document of the Trust / Society / Company / PPP / BOT",
+      "category": "documentation",
+      "explanation": "The registration document of the Trust, Society, Company, PPP or BOT, showing its members, objectives and Memorandum of Association and Rules, attested or certified by the concerned competent authority.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (viii)",
+      "page_number": 77,
+      "evidence": [
+        "registration document of the Trust",
+        "Memorandum of Association and Rules"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (viii).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Only if a standalone PGDM institution: proposed composition of the Board of Governors",
+      "category": "documentation",
+      "explanation": "For standalone PGDM institutions, details of the recommended composition of the Board of Governors, constituted as per Annexure-17 of the handbook.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (ix)",
+      "page_number": 77,
+      "evidence": [
+        "Standalone PGDM Institutions",
+        "Board of Governors",
+        "Annexure-17"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (ix).",
+      "interpretation_note": "This only applies in some cases (see the title). The form does not ask about it, so it is shown to every new institution. Please confirm that is acceptable."
+    },
+    {
+      "title": "Only if a Section 8 company: non-profit objective in the MoA and Rules",
+      "category": "documentation",
+      "explanation": "For a company established under Section 8 of the Companies Act, 2013, the Memorandum of Association and Rules must say the company's objective is not profit making and that any surplus is used only for developing the technical institution.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (x)",
+      "page_number": 77,
+      "evidence": [
+        "Section 8 of the Companies Act, 2013",
+        "not profit making"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (x).",
+      "interpretation_note": "This only applies in some cases (see the title). The form does not ask about it, so it is shown to every new institution. Please confirm that is acceptable."
+    },
+    {
+      "title": "Only if the application includes a PPP / BOT proposal: resolution on land, building and funds (Format 3)",
+      "category": "documentation",
+      "explanation": "For an application made with a PPP or BOT proposal, a resolution of the applicant organisation to start a technical institution and to allocate land, building and funds to the proposed activities, in Format 3.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (xi)",
+      "page_number": 77,
+      "evidence": [
+        "PPP/ BOT-Resolution of the Applicant Organization",
+        "allocation of Land/ Building/ funds"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (xi).",
+      "interpretation_note": "This only applies in some cases (see the title). The form does not ask about it, so it is shown to every new institution. Please confirm that is acceptable."
+    },
+    {
+      "title": "Documents proving ownership of the land and building",
+      "category": "documentation",
+      "explanation": "Documents showing ownership of land and building in the applicant's name, as per Section 8 of the Transfer of Property Act, 1882 or other applicable law: a registered settlement deed, registered sale deed, registered irrevocable gift deed, or registered irrevocable government/private lease deed (lease of at least 30 years, including a commitment for continued lease, with at least a live lease of 5 years' duration of programmes at the time of application).",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (xii)",
+      "page_number": 77,
+      "evidence": [
+        "Documents showing ownership of Land/ Building",
+        "Registered Sale Deed",
+        "minimum 30 years"
+      ],
+      "where_to_look": "Printed page 77, Annexure-1 §1.1, item (xii).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Only if the land is leased: Joint Affidavit 7 that the lease is irrevocable for 30 years",
+      "category": "documentation",
+      "explanation": "A Joint Affidavit 7 by the parties that the lease of the land is irrevocable for 30 years, on Rs. 100 non-judicial or e-stamp paper, sworn before a First Class Judicial Magistrate, Notary or Oath Commissioner.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (xii), lease affidavit",
+      "page_number": 78,
+      "evidence": [
+        "Joint Affidavit 7",
+        "irrevocable for 30 years"
+      ],
+      "where_to_look": "Printed page 78, first paragraph (continuing item xii).",
+      "interpretation_note": "This only applies in some cases (see the title). The form does not ask about it, so it is shown to every new institution. Please confirm that is acceptable."
+    },
+    {
+      "title": "If land documents are in a regional language: notarised English translation",
+      "category": "documentation",
+      "explanation": "Where the land documents are in a vernacular language, a notarised English translation of the documents must be produced.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.1 (xii), translation",
+      "page_number": 78,
+      "evidence": [
+        "vernacular Language",
+        "notarized English translation"
+      ],
+      "where_to_look": "Printed page 78, first paragraph (continuing item xii).",
+      "interpretation_note": "This only applies in some cases (see the title). The form does not ask about it, so it is shown to every new institution. Please confirm that is acceptable."
+    },
+    {
+      "title": "Advertisement for recruiting the Principal / Director and faculty (national daily)",
+      "category": "documentation",
+      "explanation": "A copy of the advertisement, in at least one national daily, for the recruitment of the Principal/Director and faculty members. Documents for the Expert Visit Committee are presented in original with one copy, attested by a First Class Judicial Magistrate, Notary or Oath Commissioner.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.2 (i)",
+      "page_number": 79,
+      "evidence": [
+        "advertisement in at least one National Daily",
+        "Principal/ Director and Faculty members"
+      ],
+      "where_to_look": "Printed page 79, Annexure-1 §1.2, item (i).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Proof of internet bandwidth (in Mbps)",
+      "category": "documentation",
+      "explanation": "Proof of the provision of internet bandwidth, stated in Mbps.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.2 (ii)",
+      "page_number": 79,
+      "evidence": [
+        "Proof of provision of Internet bandwidth in Mbps"
+      ],
+      "where_to_look": "Printed page 79, Annexure-1 §1.2, item (ii).",
+      "interpretation_note": null
+    },
+    {
+      "title": "List of library book titles and volumes purchased",
+      "category": "documentation",
+      "explanation": "A list giving the titles of books, and the volumes of each, purchased for the library.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.2 (iii)",
+      "page_number": 79,
+      "evidence": [
+        "List giving titles of Books and Volumes"
+      ],
+      "where_to_look": "Printed page 79, Annexure-1 §1.2, item (iii).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Invoices or cash memos for equipment and library books",
+      "category": "documentation",
+      "explanation": "A copy of the invoice or cash memo for the equipment and the library books.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.2 (iv)",
+      "page_number": 79,
+      "evidence": [
+        "Copy of Invoice/ Cash Memo for Equipment and Library Books"
+      ],
+      "where_to_look": "Printed page 79, Annexure-1 §1.2, item (iv).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Details of journal subscriptions (as per Annexure-4)",
+      "category": "documentation",
+      "explanation": "Details of the subscription of journals, as required by Annexure-4 of the handbook.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.2 (v)",
+      "page_number": 79,
+      "evidence": [
+        "Details of subscription of Journals as per Annexure-4"
+      ],
+      "where_to_look": "Printed page 79, Annexure-1 §1.2, item (v).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Electrical load sanction from the electricity supply company",
+      "category": "documentation",
+      "explanation": "The sanction of electrical load given by the electric supply provider company.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.2 (vi)",
+      "page_number": 79,
+      "evidence": [
+        "Sanction of electrical load by electric supply provider Company"
+      ],
+      "where_to_look": "Printed page 79, Annexure-1 §1.2, item (vi).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Architect's certificate: sewage, barrier-free access, toilets for the physically challenged, approach roads",
+      "category": "documentation",
+      "explanation": "A certificate by an architect giving details of the sewage disposal system, the barrier-free environment, the toilets created for physically challenged persons, and all-weather motorable approach roads.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.2 (vii)",
+      "page_number": 79,
+      "evidence": [
+        "Certificate by an Architect",
+        "sewage disposal system",
+        "barrier free environment"
+      ],
+      "where_to_look": "Printed page 79, Annexure-1 §1.2, item (vii).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Details of other educational institutions run by the same Trust / Society / Company",
+      "category": "documentation",
+      "explanation": "Details of all other educational institutions run by the same Trust, Society or Company.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.2 (viii)",
+      "page_number": 79,
+      "evidence": [
+        "Details of all other Educational Institutions run by the same Trust"
+      ],
+      "where_to_look": "Printed page 79, Annexure-1 §1.2, item (viii).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Video recording of the institute and its facilities (about 30 minutes, on YouTube)",
+      "category": "documentation",
+      "explanation": "A video recording with a brief outline of the institute and its facilities, covering the buildings, classrooms, laboratories, library, administrative areas, amenities and circulation areas, as listed in the handbook. About 30 minutes long, prepared in advance by the Director/Principal, uploaded to YouTube, with the link provided in the AICTE portal for the committee to view before the visit.",
+      "applicability": {
+        "existing_approval": false
+      },
+      "section_ref": "Annexure-1, 1.2 (ix)",
+      "page_number": 79,
+      "evidence": [
+        "Video recording",
+        "30 minutes",
+        "YouTube"
+      ],
+      "where_to_look": "Printed page 79, Annexure-1 §1.2, item (ix).",
+      "interpretation_note": null
+    },
+    {
+      "title": "No Objection Certificate from the affiliating University / Board (Format 2)",
+      "category": "documentation",
+      "explanation": "A No Objection Certificate from the affiliating University or Board, in Format 2. (Listed for institutions applying to start a new programme or level.)",
+      "applicability": {
+        "existing_approval": true,
+        "categories": [
+          "new_course"
+        ]
+      },
+      "section_ref": "Annexure-2, 2.3 (ii)",
+      "page_number": 81,
+      "evidence": [
+        "No Objection Certificate from affiliating University/ Board in Format 2"
+      ],
+      "where_to_look": "Printed page 81, Annexure-2 §2.3, item (ii).",
+      "interpretation_note": "Section 2.3 also lists, as its item (i), all Annexure-1 documents, but only for a CHANGE OF SITE, so it is not included here. The documents in §2.1 are for the yearly Extension of Approval and are not included either; check whether your institution needs them too."
+    },
+    {
+      "title": "Resolution of the Trust / Society / Company approving the new programme or level (Format 3)",
+      "category": "documentation",
+      "explanation": "A resolution of the Trust, Society or Company approving the institution's application to start a new programme or level, signed by the Chairman/Secretary, in Format 3.",
+      "applicability": {
+        "existing_approval": true,
+        "categories": [
+          "new_course"
+        ]
+      },
+      "section_ref": "Annexure-2, 2.3 (iii)",
+      "page_number": 81,
+      "evidence": [
+        "Resolution of the Trust/ Society/ Company approving the Institution",
+        "To start new Programme/ Level in the existing Institutions",
+        "Format 3"
+      ],
+      "where_to_look": "Printed page 81, Annexure-2 §2.3, item (iii).",
+      "interpretation_note": null
+    },
+    {
+      "title": "No Objection Certificate from the State Government, if applicable (obtain before the session starts)",
+      "category": "documentation",
+      "explanation": "The handbook says it is the sole responsibility of the institution and its promoters to obtain a No Objection Certificate from the State Government, if applicable, before starting the academic session.",
+      "applicability": {
+        "existing_approval": true,
+        "categories": [
+          "new_course"
+        ]
+      },
+      "section_ref": "Annexure-2, 2.3 (Note 2)",
+      "page_number": 82,
+      "evidence": [
+        "sole responsibility of the Institution / Promoters to obtain NoC from State Government",
+        "before starting of the academic session"
+      ],
+      "where_to_look": "Printed page 82, the notes at the top of the page, Note 2.",
+      "interpretation_note": "This is a note about a responsibility, not an upload. I show it as a checklist item so it is not forgotten."
+    },
+    {
+      "title": "Affidavit 8 on stamp paper (not applicable for Extended EoA)",
+      "category": "documentation",
+      "explanation": "An Affidavit 8 on non-judicial or e-stamp paper of Rs. 100, sworn before a First Class Judicial Magistrate, Notary or Oath Commissioner. Not applicable for Extended EoA.",
+      "applicability": {
+        "existing_approval": true,
+        "categories": [
+          "increase_intake"
+        ]
+      },
+      "section_ref": "Annexure-2, 2.6 (i)",
+      "page_number": 82,
+      "evidence": [
+        "An Affidavit 8",
+        "Rs. 100",
+        "Not applicable for Extended EoA"
+      ],
+      "where_to_look": "Printed page 82, Annexure-2 §2.6, item (i).",
+      "interpretation_note": null
+    },
+    {
+      "title": "Resolution approving additional course(s) or division(s) and allocation of land, building and funds (Format 3)",
+      "category": "documentation",
+      "explanation": "A resolution of the Trust, Society or Company approving the institution for starting additional course(s) or division(s) in an existing programme, and the allocation of land, building and funds for the proposed activities, signed by the Chairman/Secretary, in Format 3.",
+      "applicability": {
+        "existing_approval": true,
+        "categories": [
+          "increase_intake"
+        ]
+      },
+      "section_ref": "Annexure-2, 2.6 (iii)",
+      "page_number": 82,
+      "evidence": [
+        "starting additional Course(s)/ Division(s) in existing Program",
+        "allocation of Land/ Building/ Funds",
+        "Format 3"
+      ],
+      "where_to_look": "Printed page 82, Annexure-2 §2.6, item (iii).",
+      "interpretation_note": "Section 2.6 item (ii) (proof of Ph.D./Fellow faculty) applies only to introducing a Fellow Programme in Management, so it is not included."
+    }
+  ]
+}

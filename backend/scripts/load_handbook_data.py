@@ -1,7 +1,7 @@
-"""Loads fee data from a JSON file into the database, checking every entry against the PDF.
+"""Loads handbook data (fees and/or requirements) from a JSON file, checking every entry against the PDF.
 
 Run from the backend folder:
-    python -m scripts.load_handbook_data data/handbook_data/fees_2024_27.json \
+    python -m scripts.load_handbook_data data/handbook_data/documents_2024_27.json \
         --pdf data/handbooks/AICTE_handbook.pdf
 
 Everything loads as UNVERIFIED. Use scripts.review_sheet and scripts.mark_verified afterwards.
@@ -14,7 +14,9 @@ from pathlib import Path
 import app.models  # noqa: F401  (registers tables)
 from app.database import Base, SessionLocal, engine
 from app.ingestion.page_index import PageIndex
-from app.services.seed_loader import DataError, load_fee_rules
+from app.services.seed_loader import DataError, check_evidence, load_fee_rules, load_requirements
+
+KINDS = [("fee_rules", "Fee rules", load_fee_rules), ("requirements", "Requirements", load_requirements)]
 
 
 def main() -> None:
@@ -35,24 +37,28 @@ def main() -> None:
     Base.metadata.create_all(bind=engine)
     with SessionLocal() as db:
         try:
-            if args.check_only:
-                from app.services.seed_loader import _check_evidence
-                problems: list[str] = []
-                for entry in data["fee_rules"]:
-                    _check_evidence(entry, page_index, problems)
-                if problems:
-                    raise DataError(problems)
-                print(f"OK: all {len(data['fee_rules'])} entries are backed by their cited pages. Nothing saved.")
-                return
-            result = load_fee_rules(db, data["handbook_edition"], data["fee_rules"], page_index)
+            for key, label, loader in KINDS:
+                entries = data.get(key)
+                if not entries:
+                    continue
+                if args.check_only:
+                    problems: list[str] = []
+                    for entry in entries:
+                        check_evidence(entry, page_index, problems)
+                    if problems:
+                        raise DataError(problems)
+                    print(f"OK: all {len(entries)} {label.lower()} are backed by their cited pages. Nothing saved.")
+                else:
+                    result = loader(db, data["handbook_edition"], entries, page_index)
+                    print(f"{label}: {result['created']} created, {result['updated']} updated, {result['unchanged']} unchanged.")
         except DataError as error:
             print("\nNOTHING WAS SAVED. These problems must be fixed first:")
             for problem in error.problems:
                 print(f"  - {problem}")
             raise SystemExit(1)
 
-    print(f"Fee rules: {result['created']} created, {result['updated']} updated, {result['unchanged']} unchanged.")
-    print("All are UNVERIFIED. Next: python -m scripts.review_sheet", args.data_file, "--pdf", args.pdf)
+    if not args.check_only:
+        print("All are UNVERIFIED. Next: python -m scripts.review_sheet", args.data_file, "--pdf", args.pdf)
 
 
 if __name__ == "__main__":
