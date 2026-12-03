@@ -38,11 +38,26 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-allowed_origins = [
+
+allowed_origins = {
     origin.strip().rstrip("/")
     for origin in settings.frontend_origin.split(",")
     if origin.strip()
-]
+}
+
+# Explicitly allow the deployed frontend.
+allowed_origins.update({
+    "http://localhost:5173",
+    "https://aicte-xjrv.vercel.app",
+})
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=sorted(allowed_origins),
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 app.add_middleware(
     CORSMiddleware,
