@@ -13,3 +13,4 @@ dist/
 backend/data/handbooks/*.pdf
 backend/data/chroma/
 .DS_Store
+*.zip

@@ -1,0 +1,10 @@
+venv/
+.env
+*.db
+.pytest_cache/
+__pycache__/
+*.pyc
+data/handbooks/*.pdf
+data/review/
+tests/
+requirements-dev.txt

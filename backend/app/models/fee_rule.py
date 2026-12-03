@@ -21,7 +21,7 @@ class FeeRule(Base):
         CheckConstraint(f"calculation_type IN ({values(FeeCalculationType)})", name="ck_fee_rule_type"),
         CheckConstraint("amount_paise >= 0", name="ck_fee_rule_amount_nonnegative"),
         CheckConstraint(
-            "verified = 0 OR (section_ref IS NOT NULL AND page_number IS NOT NULL AND verified_on IS NOT NULL)",
+            "NOT verified OR (section_ref IS NOT NULL AND page_number IS NOT NULL AND verified_on IS NOT NULL)",
             name="ck_fee_rule_verified_needs_source",
         ),
     )

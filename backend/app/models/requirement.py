@@ -19,7 +19,7 @@ class Requirement(Base):
     __table_args__ = (
         CheckConstraint(f"category IN ({values(RequirementCategory)})", name="ck_requirement_category"),
         CheckConstraint(
-            "verified = 0 OR (section_ref IS NOT NULL AND page_number IS NOT NULL AND verified_on IS NOT NULL)",
+            "NOT verified OR (section_ref IS NOT NULL AND page_number IS NOT NULL AND verified_on IS NOT NULL)",
             name="ck_requirement_verified_needs_source",
         ),
     )
