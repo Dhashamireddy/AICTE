@@ -1,5 +1,6 @@
 // All backend calls live here, so components never build URLs themselves.
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+console.log("CURRENT API URL:", API_URL);
 
 /** An error from the backend, with a readable message and per-field messages. */
 export class ApiError extends Error {
