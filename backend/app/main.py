@@ -14,7 +14,8 @@ from app.routes import applications, chunks, fees, guidance, handbook_selection,
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # Creates any missing tables when the server starts.
-    Base.metadata.create_all(bind=engine)
+    if settings.auto_create_tables:
+        Base.metadata.create_all(bind=engine)
     yield
 
 
@@ -26,9 +27,15 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in settings.frontend_origin.split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_origin],
+    allow_origins=allowed_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -52,3 +59,7 @@ app.include_router(guidance.router, prefix="/api")
 app.include_router(fees.router, prefix="/api")
 app.include_router(handbook_selection.router, prefix="/api")
 app.include_router(chunks.router, prefix="/api")
+allow_origins=[
+    "http://localhost:5173",
+    "https://aicte-xjrv.vercel.app",
+],

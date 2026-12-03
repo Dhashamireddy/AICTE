@@ -6,7 +6,7 @@ from sqlalchemy import engine_from_config, pool
 
 import app.models  # noqa: F401  (registers every table)
 from app.config import settings
-from app.database import Base
+from app.database import Base, resolve_database_url
 
 config = context.config
 if config.config_file_name is not None:
@@ -17,7 +17,7 @@ target_metadata = Base.metadata
 
 def _database_url() -> str:
     # alembic.ini leaves the address empty on purpose; we use the same one as the app.
-    return config.get_main_option("sqlalchemy.url") or settings.database_url
+    return resolve_database_url(config.get_main_option("sqlalchemy.url") or settings.database_url)
 
 
 def run_migrations_offline() -> None:
