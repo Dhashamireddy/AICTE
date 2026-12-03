@@ -1,19 +1,28 @@
+
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-import app.models  # noqa: F401  (registers all tables)
+import app.models  # noqa: F401
 from app.config import settings
 from app.database import Base, engine
-from app.routes import applications, fees, guidance, handbooks, health, requirements
+from app.routes import (
+    applications,
+    chunks,
+    fees,
+    guidance,
+    handbook_selection,
+    handbooks,
+    health,
+    requirements,
+)
 from app.services.exceptions import ConflictError, NotFoundError
-from app.routes import applications, chunks, fees, guidance, handbook_selection, handbooks, health, requirements
+
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # Creates any missing tables when the server starts.
     if settings.auto_create_tables:
         Base.metadata.create_all(bind=engine)
     yield
@@ -21,8 +30,10 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title=settings.app_name,
-    description="AI-based system for simplifying the AICTE approval process. "
-    "Academic assistance prototype, not an official AICTE system.",
+    description=(
+        "AI-based system for simplifying the AICTE approval process. "
+        "Academic assistance prototype, not an official AICTE system."
+    ),
     version="0.6.0",
     lifespan=lifespan,
 )
@@ -59,7 +70,3 @@ app.include_router(guidance.router, prefix="/api")
 app.include_router(fees.router, prefix="/api")
 app.include_router(handbook_selection.router, prefix="/api")
 app.include_router(chunks.router, prefix="/api")
-allow_origins=[
-    "http://localhost:5173",
-    "https://aicte-xjrv.vercel.app",
-],
